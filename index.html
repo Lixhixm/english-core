@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>핵심 그림 단어장</title>
+<meta name="theme-color" content="#e3262f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--ink:light-dark(#1d1d1f,#ececec);--soft:light-dark(#5f6168,#a4a7ad);--rule:light-dark(#e2e5ec,#2a2d33);--red:light-dark(#e3262f,#ff5a60);--redbg:light-dark(#fdecec,#3a1c1e);--gray:light-dark(#c9cacd,#5b5e64);--card:light-dark(#fff,#1b1d21)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h1,.w{font:700 clamp(44px,12vw,60px)/1 Gaegu,sans-serif;margin:0}
+h2{font:700 26px/1.1 Gaegu,sans-serif;margin:22px 0 8px}
+.top{color:var(--soft);font-size:15px;margin:0 0 6px}
+.kind{color:var(--soft);font-size:14px;margin-left:10px;font-family:"Gowun Dodum",sans-serif}
+.core{font-size:19px;margin:10px 0 6px;padding:10px 14px;background:var(--redbg);border-radius:10px}
+.core b{color:var(--red);font-weight:400}
+.pic{width:100%;max-width:520px;height:auto;display:block;margin:8px auto 0}
+.pic text{font-family:Gaegu,sans-serif;font-weight:700;fill:var(--ink)}
+.pic .lab{fill:var(--red)}
+.note{color:var(--soft);font-size:15px;margin:6px 0 0}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 2px;border-bottom:1px dashed var(--rule)}
+.ex .en{font-size:17px}.ex .ko{color:var(--red);font-size:17px;text-align:right}
+.ex .why{grid-column:1/-1;color:var(--soft);font-size:15px}
+.hid .ex{cursor:pointer}
+.hid .ex:not(.show) .ko,.hid .ex:not(.show) .why{filter:blur(6px);user-select:none}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.q .ans{grid-column:1/-1;color:var(--red);margin:0}
+.q .ans[hidden]{display:none}
+button,.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,.ex:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.row .sp{flex:1}
+#hide[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
+input:focus{border-color:var(--red);outline:none}
+.plus{font:700 40px/1 Gaegu,sans-serif;margin:18px 0 4px}
+.plus span{color:var(--red)}
+.mini{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:10px 0}
+.mini a{color:var(--ink);font:700 32px/1 Gaegu,sans-serif;text-decoration:none}
+.list a{display:flex;align-items:baseline;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--rule);color:var(--ink);text-decoration:none}
+.list b{font:700 30px/1 Gaegu,sans-serif;min-width:80px}
+.list span{color:var(--soft);font-size:15px}
+.list span b{all:unset}
+.empty{color:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:grid;place-items:center;min-height:60px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a.on{color:var(--red)}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav>
+<a href="#today" id="n-today"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>오늘</a>
+<a href="#find" id="n-find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>찾기</a>
+<a href="#list" id="n-list"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></svg>단어장</a>
+</nav>
+<script src="words.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const V=document.getElementById('view');
+const byId=id=>WORDS.find(w=>w.id===id);
+
+// 오늘 단어: 날짜로 정한다(2026-01-01 부터 하루에 하나씩, 끝나면 처음부터).
+const todayIdx=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)%WORDS.length};
+
+const card=w=>`<h1 class="w">${w.id}<span class="kind">${w.kind}</span></h1><p class="core">${w.core}</p>${svg(w.pic)}<p class="note">${w.note}</p>
+<div class="row"><h2 style="margin:0">한 그림, 여러 번역</h2><span class="sp"></span><button id="hide" type="button" aria-pressed="false">뜻 가리기</button></div>
+<div id="exs">${w.ex.map(e=>`<div class="ex" tabindex="0"><span class="en">${esc(e[0])}</span><span class="ko">${esc(e[2])}</span><span class="why">${esc(e[1])}</span></div>`).join('')}</div>
+<h2>그림만 보고 맞혀 보기</h2>${w.quiz.map(q=>`<div class="q"><span>${esc(q[0])}</span><button type="button" class="qa">정답</button><p class="ans" hidden>${esc(q[1])}</p></div>`).join('')}`;
+
+const step=(w,top)=>{const i=WORDS.indexOf(w),p=WORDS[(i+WORDS.length-1)%WORDS.length],n=WORDS[(i+1)%WORDS.length];
+return `<p class="top">${top}</p>${card(w)}<div class="row" style="margin-top:22px"><a class="chip" href="#w-${p.id}" style="display:grid;place-items:center;text-decoration:none">← ${p.id}</a><span class="sp"></span><a class="chip" href="#w-${n.id}" style="display:grid;place-items:center;text-decoration:none">${n.id} →</a></div>`};
+
+// 찾기: "put off" → put + off. 변화형(took)도 잡는다.
+const match=t=>WORDS.find(w=>w.id===t||(w.forms||[]).includes(t));
+const find=q=>{
+	const toks=q.toLowerCase().replace(/[^a-z\s']/g,' ').split(/\s+/).filter(Boolean);
+	if(!toks.length)return `<p class="empty">예: put off, took over, give up</p>`;
+	const hit=toks.map(t=>({t,w:match(t)}));
+	const found=hit.filter(h=>h.w);
+	let h=`<p class="plus">${hit.map(x=>x.w?esc(x.w.id):`<span style="color:var(--soft)">${esc(x.t)}</span>`).join(' <span>+</span> ')}</p>`;
+	const miss=hit.filter(x=>!x.w).map(x=>x.t);
+	if(miss.length)h+=`<p class="empty">${esc(miss.join(', '))}: 아직 단어장에 없어. 있는 그림으로 풀어 봐.</p>`;
+	// 예문 중에 이 표현이 들어간 줄
+	const keys=found.map(x=>[x.w.id,...(x.w.forms||[])]);
+	const lines=[];
+	for(const w of WORDS){for(const e of w.ex)lines.push([e[0],e[1]+' → '+e[2]]);for(const z of w.quiz)lines.push([z[0],z[1]])}
+	const rel=keys.length?lines.filter(([en])=>{const ws=en.toLowerCase().replace(/[^a-z\s']/g,' ').split(/\s+/);return keys.every(k=>k.some(f=>ws.includes(f)))}):[];
+	if(rel.length&&found.length>1)h+=`<h2>예문에서 찾은 것</h2>`+rel.map(r=>`<div class="ex"><span class="en">${esc(r[0])}</span><span class="why" style="color:var(--red)">${esc(r[1])}</span></div>`).join('');
+	h+=found.map(x=>`<div class="mini"><a href="#w-${x.w.id}">${x.w.id}</a> <span class="kind">${x.w.kind}</span><p class="core" style="margin-bottom:0">${x.w.core}</p>${svg(x.w.pic)}</div>`).join('');
+	return h};
+
+let lastQ='';
+const route=()=>{
+	const h=location.hash.slice(1)||'today';
+	for(const n of ['today','find','list'])document.getElementById('n-'+n).classList.toggle('on',h===n||(n==='list'&&h.startsWith('w-')));
+	if(h==='find'){V.innerHTML=`<h1>찾기</h1><p class="top">구동사를 치면 어떤 그림끼리 합쳐진 건지 보여줘.</p><input id="q" type="search" autocomplete="off" autocapitalize="off" placeholder="put off" value="${esc(lastQ)}"><div id="res">${find(lastQ)}</div>`;
+		const q=document.getElementById('q');q.focus();q.addEventListener('input',()=>{lastQ=q.value;document.getElementById('res').innerHTML=find(q.value)});}
+	else if(h==='list'){V.innerHTML=`<h1>단어장</h1>`+[...new Set(WORDS.map(w=>w.kind))].map(k=>`<h2>${k}</h2><div class="list">${WORDS.filter(w=>w.kind===k).map(w=>`<a href="#w-${w.id}"><b>${w.id}</b><span>${esc(strip(w.core))}</span></a>`).join('')}</div>`).join('');}
+	else if(h.startsWith('w-')&&byId(h.slice(2))){V.innerHTML=step(byId(h.slice(2)),'<a href="#list" style="color:var(--soft)">← 단어장</a>');}
+	else{const d=new Date();V.innerHTML=step(WORDS[todayIdx()],`${d.getMonth()+1}월 ${d.getDate()}일 오늘의 단어`);document.getElementById('n-today').classList.add('on');}
+	window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+
+const flip=r=>{if(r&&V.classList.contains('hid'))r.classList.toggle('show')};
+V.addEventListener('click',e=>{
+	if(e.target.id==='hide'){const on=V.classList.toggle('hid');e.target.setAttribute('aria-pressed',on);V.querySelectorAll('.ex.show').forEach(x=>x.classList.remove('show'));return}
+	const b=e.target.closest('.qa');if(b){const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?'정답':'숨기기';return}
+	flip(e.target.closest('#exs .ex'))});
+V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('#exs .ex')){e.preventDefault();flip(e.target)}});
+addEventListener('hashchange',()=>V.classList.remove('hid'));
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
